@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Virtual Try-On AI</title>
+    <link rel="stylesheet" href="index.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script type="importmap">
+      {
+        "imports": {
+          "@google/genai": "https://esm.sh/@google/genai@^0.14.0"
+        }
+      }
+    </script>
+</head>
+<body>
+    <main id="app">
+        <header>
+            <h1>Virtual Try-On AI</h1>
+            <p>Upload a photo of a person and an outfit to see the magic.</p>
+        </header>
+        <div class="upload-container">
+            <div class="upload-box">
+                <input type="file" id="person-upload" accept="image/*" class="upload-input" aria-label="Upload person image">
+                <label for="person-upload" class="upload-label">
+                    <img id="person-preview" class="image-preview" alt="Person preview">
+                    <div class="upload-placeholder">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.52 19c.64-2.2 1.84-4 3.22-5.26C10.07 12.5 11.5 12 13 12h0c.93 0 1.76.24 2.44.65"/><circle cx="12" cy="8" r="3"/><circle cx="12" cy="12" r="10"/></svg>
+                        <span>Upload Person Image</span>
+                    </div>
+                </label>
+            </div>
+            <div class="upload-box">
+                <input type="file" id="outfit-upload" accept="image/*" class="upload-input" aria-label="Upload outfit image">
+                <label for="outfit-upload" class="upload-label">
+                    <img id="outfit-preview" class="image-preview" alt="Outfit preview">
+                    <div class="upload-placeholder">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.59a2 2 0 0 1-2.83-2.83l8.49-8.48"/><path d="M14 12c-2-2-2-5-2-5"/><path d="m18 16 2.5-2.5"/><path d="m13.5 11.5 2-2"/></svg>
+                        <span>Upload Outfit Image</span>
+                    </div>
+                </label>
+            </div>
+        </div>
+        <button id="generate-btn" disabled>Generate Look</button>
+        <section id="result-container" class="result-container" aria-live="polite">
+            <div id="loader" class="loader-wrapper hidden">
+                <div class="loader"></div>
+                <p>Generating your new look... this may take a moment.</p>
+            </div>
+            <img id="result-image" class="result-image" alt="Generated image of person wearing outfit">
+            <p id="result-placeholder">Your generated image will appear here.</p>
+        </section>
+    </main>
+    <script type="module" src="index.tsx"></script>
+</body>
+</html>
